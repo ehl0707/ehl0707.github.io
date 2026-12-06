@@ -1,9 +1,9 @@
 ---
 title: 'C Primer Plus: Chapter 3 Write-up'
 date: 2026-11-13 01:11:42
-tags: [C Primer Plus, Learning Notes, Keywords, Data Types, Escape Sequences]
+tags: [C Primer Plus, Learning Notes, C Keywords, Data Types, Escape Sequences]
 categories: [C Programming]
-katex: true
+mathjax: true
 ---
 
 # Data and C

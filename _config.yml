@@ -39,7 +39,7 @@ external_link:
   field: site # Apply to the whole site
   exclude: ''
 filename_case: 1
-render_drafts: true
+render_drafts: false
 post_asset_folder: true
 relative_link: false
 future: true
@@ -104,11 +104,35 @@ theme: next
 deploy:
   type: ''
 
-# Hexo-renderer-marked
-## Fix the issue of smartypants converting straight quote to curly quotes in mixed CJK text.
-# marked:
-#   smartypants: false
+# Markdown renderer
+## Docs: https://github.com/hexojs/hexo-renderer-markdown-it#options
+markdown:
+  preset: 'default'
+  render:
+    html: true
+    xhtmlOut: false
+    breaks: true
+    linkify: true
+    typographer: true
+  # Extended syntax. Do not enable markdown-it-sub / markdown-it-sup:
+  # they consume "_" and "^" inside $...$ math expressions.
+  plugins:
+    - markdown-it-emoji
+    - markdown-it-deflist
+    - markdown-it-abbr
+    - markdown-it-footnote
+    - markdown-it-ins
+    - markdown-it-mark
+  anchors:
+    level: 1            # Include h1 in generated IDs (default 2 skips it)
+    case: 1             # Normalize heading IDs to lowercase
+    separator: '-'
+    permalink: false
 
-markdown_it_plus:
-  rawLaTeX: true
-  typographer: false
+# Math formulas (server-side MathJax)
+## Docs: https://github.com/next-theme/hexo-filter-mathjax
+mathjax:
+  tags: none
+  single_dollars: true
+  append_css: true
+  every_page: false

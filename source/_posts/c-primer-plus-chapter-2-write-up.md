@@ -34,7 +34,7 @@ lang: en
    
 3. What is a semantic error? Give an example of one in English and one in C.
    **Answer:** A semantic error is the error in meaning .
-   **English with a semantic: error**
+   **English with a semantic error:**
    Human beings consume gasoline to move.
    **C with a semantic error:**
 

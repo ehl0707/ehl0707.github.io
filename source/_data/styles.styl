@@ -1,0 +1,345 @@
+// ============================================================
+// Light theme palette: fresh light blue with deep blue accents
+// Light-only rules use body:not(.darkmode--activated); the explicit
+// dark overrides at the end keep the original dark appearance.
+// ============================================================
+
+// ---------- 1. Global color variables ----------
+body:not(.darkmode--activated) {
+  --body-bg-color: #e8f2fc;
+  --content-bg-color: rgba(250, 253, 255, 0.92);
+  --card-bg-color: #e3f2fd;
+  --text-color: #1f3a5f;
+  --blockquote-color: #3f6187;
+  --link-color: #1565c0;
+  --link-hover-color: #0d47a1;
+  --brand-color: #ffffff;
+  --brand-hover-color: #d6eaff;
+  --theme-color: #0d47a1;
+  --selection-bg: #0d47a1;
+  --selection-color: #e3f2fd;
+  --menu-item-bg-color: #d6e9fb;
+  --table-row-odd-bg-color: #eaf4fd;
+  --table-row-hover-bg-color: #d6e9fb;
+  --btn-default-bg: #e3f2fd;
+  --btn-default-color: #0d47a1;
+  --btn-default-border-color: #90caf9;
+  --btn-default-hover-bg: #0d47a1;
+  --btn-default-hover-color: #ffffff;
+  --btn-default-hover-border-color: #0d47a1;
+
+  // Light code colors: pale blue background, deep blue text
+  --highlight-background: #eaf4fd;
+  --highlight-foreground: #0d47a1;
+  --highlight-gutter-background: #d6e9fb;
+  --highlight-gutter-foreground: #5b7c99;
+
+  // Random background image with a light blue overlay
+  background-color: #e8f2fc;
+  background-image:
+    linear-gradient(rgba(227, 242, 253, 0.25), rgba(227, 242, 253, 0.25)),
+    url("https://www.dmoe.cc/random.php");
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+
+  // Keep native controls and scrollbars in the light palette
+  color-scheme: light;
+}
+
+// The default highlight theme paints .hljs with its own gray background;
+// override it so code blocks use the light blue palette as well.
+body:not(.darkmode--activated) .hljs {
+  background: var(--highlight-background);
+  color: var(--highlight-foreground);
+}
+
+// Fixed backgrounds cause repaint jank on mobile browsers,
+// so attach the image only on desktop viewports.
+@media (min-width: 992px) {
+  body:not(.darkmode--activated) {
+    background-attachment: fixed;
+  }
+}
+
+// Keep native controls and code scrollbars in the dark palette
+body.darkmode--activated {
+  color-scheme: dark;
+}
+
+body.darkmode--activated figure.highlight {
+  color-scheme: dark;
+}
+
+// ---------- 2. Brand bar: deep blue gradient ----------
+.site-brand-container {
+  transition: background 0.3s ease;
+}
+
+body:not(.darkmode--activated) .site-brand-container {
+  background: linear-gradient(135deg, #0d47a1 0%, #1976d2 100%);
+  box-shadow: 0 2px 12px rgba(13, 71, 161, 0.25);
+}
+
+body:not(.darkmode--activated) .site-brand-container .brand,
+body:not(.darkmode--activated) .site-brand-container .brand:hover,
+body:not(.darkmode--activated) .site-brand-container .site-title {
+  color: #ffffff;
+}
+
+body:not(.darkmode--activated) .site-brand-container .site-subtitle {
+  color: #bbdefb;
+}
+
+body:not(.darkmode--activated) .site-brand-container .site-nav-toggle,
+body:not(.darkmode--activated) .site-brand-container .site-nav-search {
+  color: #e3f2fd;
+}
+
+// ---------- 3. Header menu / sidebar navigation ----------
+body:not(.darkmode--activated) header.header {
+  background: rgba(234, 244, 253, 0.92);
+}
+
+body:not(.darkmode--activated) .menu-item a {
+  color: #1f3a5f;
+}
+
+body:not(.darkmode--activated) .menu-item a:hover,
+body:not(.darkmode--activated) .menu-item a.menu-item-active {
+  background: var(--menu-item-bg-color);
+  color: #0d47a1;
+}
+
+body:not(.darkmode--activated) .menu-item a.menu-item-active {
+  box-shadow: inset 3px 0 0 #1565c0;
+  font-weight: 600;
+}
+
+body:not(.darkmode--activated) .menu-item .badge {
+  background: #1565c0;
+  color: #ffffff;
+}
+
+body:not(.darkmode--activated) .sub-menu .menu-item a:hover,
+body:not(.darkmode--activated) .sub-menu .menu-item-active,
+body:not(.darkmode--activated) .sub-menu .menu-item-active:hover {
+  border-bottom-color: #1565c0;
+  color: #1565c0;
+}
+
+// ---------- 4. Sidebar profile card ----------
+// Desktop: light blue card
+@media (min-width: 992px) {
+  body:not(.darkmode--activated) .sidebar-inner {
+    background: rgba(244, 250, 255, 0.94);
+    color: #1f3a5f;
+  }
+}
+
+// Mobile: the drawer itself is deep blue, so keep the text light
+@media (max-width: 991px) {
+  body:not(.darkmode--activated) .sidebar-inner {
+    background: transparent;
+    color: #cfe3f7;
+  }
+}
+
+body:not(.darkmode--activated) .site-author-image {
+  border-color: #90caf9;
+  box-shadow: 0 0 0 4px rgba(21, 101, 192, 0.08);
+}
+
+body:not(.darkmode--activated) .links-of-author a {
+  border-bottom-color: #90caf9;
+  color: #1565c0;
+}
+
+body:not(.darkmode--activated) .links-of-author a::before {
+  background: #1565c0;
+}
+
+// ---------- 5. Post content ----------
+body:not(.darkmode--activated) .main-inner {
+  border-top: 3px solid #1565c0;
+  box-shadow: 0 8px 30px rgba(13, 71, 161, 0.08);
+}
+
+body:not(.darkmode--activated) .posts-expand .post-meta-container,
+body:not(.darkmode--activated) .post-meta-container {
+  color: #5b7c99;
+}
+
+body:not(.darkmode--activated) blockquote:not(.blockquote-center) {
+  background: rgba(227, 242, 253, 0.6);
+  border-left-color: #1565c0;
+  border-radius: 8px;
+  padding: 10px 15px;
+}
+
+body:not(.darkmode--activated) th {
+  border-bottom: 2px solid #90caf9;
+  color: #0d47a1;
+}
+
+body:not(.darkmode--activated) .post-eof {
+  background: #90caf9;
+}
+
+body:not(.darkmode--activated) .pagination {
+  border-top-color: #cfe3f7;
+}
+
+body:not(.darkmode--activated) .pagination .page-number.current {
+  background: #1565c0;
+  border-color: #1565c0;
+  color: #ffffff;
+}
+
+// ---------- 6. Sidebar buttons / TOC / back-to-top ----------
+body:not(.darkmode--activated) .sidebar .sidebar-button button {
+  border-color: #1565c0;
+  color: #1565c0;
+}
+
+body:not(.darkmode--activated) .sidebar .sidebar-button button:hover {
+  background: #1565c0;
+  color: #ffffff;
+}
+
+body:not(.darkmode--activated) .sidebar-nav li:hover,
+body:not(.darkmode--activated) .sidebar-toc-active .sidebar-nav-toc,
+body:not(.darkmode--activated) .sidebar-overview-active .sidebar-nav-overview,
+body:not(.darkmode--activated) .sidebar-toc-active .sidebar-nav-toc:hover,
+body:not(.darkmode--activated) .sidebar-overview-active .sidebar-nav-overview:hover {
+  border-bottom-color: #1565c0;
+  color: #1565c0;
+}
+
+body:not(.darkmode--activated) .post-toc .nav .active > a,
+body:not(.darkmode--activated) .post-toc .nav .active-current > a,
+body:not(.darkmode--activated) .post-toc .nav .active-current > a:hover {
+  border-bottom-color: #1565c0;
+  color: #1565c0;
+}
+
+body:not(.darkmode--activated) .back-to-top,
+body:not(.darkmode--activated) .sidebar-toggle {
+  background: #1565c0;
+  color: #ffffff;
+}
+
+body:not(.darkmode--activated) .back-to-top:hover {
+  color: #e3f2fd;
+}
+
+body:not(.darkmode--activated) .sidebar-toggle:hover .toggle-line {
+  background: #e3f2fd;
+}
+
+// Mobile sidebar drawer: deep blue background
+@media (max-width: 991px) {
+  body:not(.darkmode--activated) .sidebar {
+    background: #0d47a1;
+    box-shadow: inset 0 2px 6px #0b3a85;
+  }
+
+  body:not(.darkmode--activated) .sidebar a {
+    border-bottom-color: #1976d2;
+    color: #cfe3f7;
+  }
+}
+
+// ---------- 7. Footer ----------
+body:not(.darkmode--activated) .footer {
+  background: rgba(227, 242, 253, 0.75);
+  border-top: 1px solid #cfe3f7;
+  color: #4a6b8a;
+}
+
+// ---------- 8. Heading colors (follow the active theme) ----------
+body:not(.darkmode--activated) .posts-expand .post-title-link,
+body:not(.darkmode--activated) .posts-expand .post-title-link:hover,
+body:not(.darkmode--activated) .post-body h1,
+body:not(.darkmode--activated) .post-body h2,
+body:not(.darkmode--activated) .post-body h3,
+body:not(.darkmode--activated) .post-body h4,
+body:not(.darkmode--activated) .post-body h5,
+body:not(.darkmode--activated) .post-body h6 {
+  color: #0d47a1;
+}
+
+body.darkmode--activated .posts-expand .post-title-link,
+body.darkmode--activated .posts-expand .post-title-link:hover,
+body.darkmode--activated .post-body h1,
+body.darkmode--activated .post-body h2,
+body.darkmode--activated .post-body h3,
+body.darkmode--activated .post-body h4,
+body.darkmode--activated .post-body h5,
+body.darkmode--activated .post-body h6 {
+  color: #d6e9fb;
+}
+
+// ---------- 9. Light theme: rounded boxes ----------
+body:not(.darkmode--activated) header.header,
+body:not(.darkmode--activated) .main-inner,
+body:not(.darkmode--activated) .sidebar-inner {
+  border-radius: 14px;
+}
+
+body:not(.darkmode--activated) .site-brand-container {
+  border-radius: 14px 14px 0 0;
+}
+
+body:not(.darkmode--activated) .menu-item a {
+  border-radius: 6px;
+}
+
+body:not(.darkmode--activated) figure.highlight,
+body:not(.darkmode--activated) .post-body pre {
+  border-radius: 10px;
+}
+
+body:not(.darkmode--activated) code {
+  border-radius: 4px;
+}
+
+body:not(.darkmode--activated) .post-body img {
+  border-radius: 10px;
+}
+
+body:not(.darkmode--activated) .btn {
+  border-radius: 6px;
+}
+
+body:not(.darkmode--activated) .pagination .page-number.current {
+  border-radius: 6px;
+}
+
+body:not(.darkmode--activated) .back-to-top,
+body:not(.darkmode--activated) .sidebar-toggle {
+  border-radius: 6px;
+}
+
+// ---------- 10. Dark theme brand bar (keep the original look) ----------
+.darkmode--activated .site-brand-container {
+  background: var(--theme-color);
+}
+
+.darkmode--activated .site-brand-container .brand,
+.darkmode--activated .site-brand-container .brand:hover,
+.darkmode--activated .site-brand-container .site-title {
+  color: var(--brand-color);
+}
+
+.darkmode--activated .site-brand-container .site-subtitle {
+  color: var(--blockquote-color);
+}
+
+.darkmode--activated .site-brand-container .site-nav-toggle,
+.darkmode--activated .site-brand-container .site-nav-search {
+  color: var(--brand-color);
+}
+
+// Dark code colors are injected by scripts/dark-codeblock.js from
+// codeblock.theme.dark, so no code-color overrides are needed here.

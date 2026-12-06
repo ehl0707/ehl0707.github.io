@@ -1,0 +1,63 @@
+<script>
+  /* Keep utterances comments in sync with the site theme, not the OS theme. */
+  (function () {
+    'use strict';
+
+    var LIGHT = 'github-light';
+    var DARK = 'github-dark';
+
+    function isDark() {
+      return document.body.classList.contains('darkmode--activated');
+    }
+
+    function syncConfig() {
+      if (window.CONFIG && CONFIG.utterances) {
+        CONFIG.utterances.theme = isDark() ? DARK : LIGHT;
+      }
+    }
+
+    function syncIframe() {
+      var iframe = document.querySelector('.utterances-container iframe.utterances-frame');
+      if (!iframe || !iframe.src) return;
+
+      var theme = isDark() ? DARK : LIGHT;
+      try {
+        var url = new URL(iframe.src);
+        if (url.searchParams.get('theme') === theme) return;
+        url.searchParams.set('theme', theme);
+        iframe.src = url.toString();
+      } catch (e) {
+        if (iframe.src.indexOf('theme=') !== -1) {
+          iframe.src = iframe.src.replace(/theme=[^&]*/, 'theme=' + theme);
+        }
+      }
+    }
+
+    function sync() {
+      syncConfig();
+      syncIframe();
+    }
+
+    // page:loaded fires on DOMContentLoaded, before utterances.js reads
+    // CONFIG.utterances.theme, so the initial theme is already correct.
+    document.addEventListener('page:loaded', sync);
+    window.addEventListener('load', sync);
+
+    // Refresh the loaded comment iframe when the user toggles the theme.
+    if (window.MutationObserver) {
+      new MutationObserver(sync).observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class']
+      });
+    }
+
+    // Comments load lazily; sync again as soon as the iframe is inserted.
+    var container = document.querySelector('.utterances-container');
+    if (container) {
+      new MutationObserver(syncIframe).observe(container, {
+        childList: true,
+        subtree: true
+      });
+    }
+  })();
+</script>
