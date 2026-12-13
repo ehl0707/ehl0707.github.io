@@ -856,6 +856,8 @@ firestore:
   projectId: # Required
 
 # Show Views / Visitors of the website / page with busuanzi.
+# The upstream busuanzi API is often unavailable; the script URL is
+# overridden with the Vercount-compatible endpoint in vendors.busuanzi.
 # For more information: http://ibruce.info/2015/04/04/busuanzi/
 busuanzi_count:
   enable: true
@@ -945,6 +947,10 @@ vendors:
   # custom_cdn_url: https://cdn.jsdelivr.net/npm/${npm_name}@${version}/${minified}
   # custom_cdn_url: https://cdnjs.cloudflare.com/ajax/libs/${cdnjs_name}/${version}/${cdnjs_file}
   custom_cdn_url:
+  # Busuanzi-compatible counter. The original busuanzi.ibruce.info API is
+  # frequently down, so use Vercount, which keeps the same busuanzi_value_*
+  # element IDs and works without template changes.
+  busuanzi: https://events.vercount.one/js
 
 # Assets
 # Accelerate delivery of static files using a CDN
