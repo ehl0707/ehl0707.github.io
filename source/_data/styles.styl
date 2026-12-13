@@ -343,3 +343,16 @@ body:not(.darkmode--activated) .sidebar-toggle {
 
 // Dark code colors are injected by scripts/dark-codeblock.js from
 // codeblock.theme.dark, so no code-color overrides are needed here.
+
+// ---------- 11. Mermaid diagrams ----------
+// The theme's own Mermaid CSS is disabled, so keep the diagram container
+// styles here. Diagrams are loaded on demand by source/_data/body-end.njk.
+.mermaid {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.mermaid svg {
+  max-width: 100%;
+  height: auto;
+}

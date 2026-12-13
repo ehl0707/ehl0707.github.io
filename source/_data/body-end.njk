@@ -61,3 +61,136 @@
     }
   })();
 </script>
+<script>
+  /* Load Mermaid on demand for pages that contain rendered diagrams, and
+     keep those diagrams in sync with the site light/dark toggle. */
+  (function () {
+    'use strict';
+
+    var MERMAID_URL = '{{ theme.vendors.mermaid.url }}' || 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js';
+    var MERMAID_INTEGRITY = '{{ theme.vendors.mermaid.integrity }}';
+    var LIGHT_THEME = '{{ theme.mermaid.theme.light }}' || 'default';
+    var DARK_THEME = '{{ theme.mermaid.theme.dark }}' || 'dark';
+
+    var sources = [];
+    var targets = [];
+    var loading = false;
+    var callbacks = [];
+    var timer = null;
+    var lastDark = null;
+
+    function isDark() {
+      return document.body.classList.contains('darkmode--activated');
+    }
+
+    function themeName() {
+      return isDark() ? DARK_THEME : LIGHT_THEME;
+    }
+
+    function loadMermaid(callback) {
+      if (window.mermaid) {
+        callback();
+        return;
+      }
+
+      callbacks.push(callback);
+      if (loading) return;
+      loading = true;
+
+      var script = document.createElement('script');
+      script.src = MERMAID_URL;
+      script.async = true;
+      if (MERMAID_INTEGRITY) {
+        script.integrity = MERMAID_INTEGRITY;
+        script.crossOrigin = 'anonymous';
+      }
+      script.onload = function () {
+        loading = false;
+        var pending = callbacks.slice();
+        callbacks.length = 0;
+        pending.forEach(function (fn) { fn(); });
+      };
+      script.onerror = function () {
+        loading = false;
+        callbacks.length = 0;
+      };
+      document.head.appendChild(script);
+    }
+
+    function replaceBlocks(codes) {
+      targets = Array.prototype.map.call(codes, function (code, index) {
+        var source = code.textContent;
+        sources[index] = source;
+
+        var box = document.createElement('div');
+        box.className = 'code-container';
+
+        var target = document.createElement('div');
+        target.className = 'mermaid';
+        target.textContent = source;
+        box.appendChild(target);
+
+        var pre = code.parentNode;
+        pre.parentNode.replaceChild(box, pre);
+        return target;
+      });
+    }
+
+    function render() {
+      if (!window.mermaid || !targets.length) return;
+
+      window.mermaid.initialize({
+        theme: themeName(),
+        logLevel: 4,
+        flowchart: { curve: 'linear' },
+        gantt: { axisFormat: '%m/%d/%Y' },
+        sequence: { actorMargin: 50 }
+      });
+
+      targets.forEach(function (target, index) {
+        target.removeAttribute('data-processed');
+        target.textContent = sources[index];
+      });
+
+      try {
+        var run = window.mermaid.run({ nodes: targets });
+        if (run && typeof run.catch === 'function') run.catch(function () {});
+      } catch (error) {
+        // Mermaid renders parse errors inside the diagram.
+      }
+    }
+
+    function schedule() {
+      var dark = isDark();
+      if (lastDark === dark) return;
+      lastDark = dark;
+      clearTimeout(timer);
+      timer = setTimeout(render, 80);
+    }
+
+    function watch() {
+      lastDark = isDark();
+      if (window.MutationObserver) {
+        new MutationObserver(schedule).observe(document.body, {
+          attributes: true,
+          attributeFilter: ['class']
+        });
+      }
+    }
+
+    document.addEventListener('page:loaded', function () {
+      // When the theme's built-in Mermaid loader is enabled, let it handle
+      // the initial render instead of loading a second copy.
+      if (window.CONFIG && CONFIG.mermaid && CONFIG.mermaid.enable) return;
+
+      var codes = document.querySelectorAll('pre > code.mermaid');
+      if (!codes.length) return;
+
+      loadMermaid(function () {
+        replaceBlocks(codes);
+        render();
+        watch();
+      });
+    });
+  })();
+</script>

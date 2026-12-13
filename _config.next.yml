@@ -563,6 +563,9 @@ pdf:
   height: 500px
 
 # Mermaid tag
+# The theme's built-in loader is disabled. Fenced mermaid blocks are rendered
+# on demand only for posts with `mermaid: true` in their front matter; see
+# scripts/mermaid-fence.js and source/_data/body-end.njk.
 mermaid:
   enable: false
   # Available themes: default | dark | forest | neutral

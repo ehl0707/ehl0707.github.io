@@ -271,6 +271,8 @@ $$
 
 ### Mermaid Flowchart
 
+Fenced diagrams render only when the post front matter contains `mermaid: true`.
+
 ~~~markdown
 ```mermaid
 graph TD
